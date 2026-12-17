@@ -1,0 +1,50 @@
+name: Create project structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create folders and placeholder files
+        run: |
+          mkdir -p your_project/avatars
+          mkdir -p your_project/Bots
+          mkdir -p your_project/photos
+          mkdir -p your_project/workspaces/default/chats
+          mkdir -p your_project/workspaces/default/shared_vm
+          mkdir -p your_project/workspaces/default/vms/VM1
+          mkdir -p your_project/workspaces/default/vms/VM2
+          mkdir -p your_project/workspaces/default/vms/VM3
+          mkdir -p your_project/workspaces/default/vms/VM4
+
+          touch your_project/file.py
+          touch your_project/avatars/map.txt
+          touch your_project/avatars/1.png
+          touch your_project/avatars/2.png
+          touch your_project/Bots/bear_1.json
+          touch your_project/Bots/bear_2.json
+          touch your_project/Bots/dog_1.json
+          touch your_project/photos/.gitkeep
+          touch your_project/workspaces/default/chats/.gitkeep
+          touch your_project/workspaces/default/shared_vm/shared_log.txt
+          touch your_project/workspaces/default/vms/VM1/.gitkeep
+          touch your_project/workspaces/default/vms/VM2/.gitkeep
+          touch your_project/workspaces/default/vms/VM3/.gitkeep
+          touch your_project/workspaces/default/vms/VM4/.gitkeep
+
+      - name: Commit the new structure
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add your_project
+          git diff --cached --quiet || git commit -m "Create project structure"
+          git push
