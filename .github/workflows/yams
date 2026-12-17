@@ -1,0 +1,126 @@
+name: Create project structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create project folders and files
+        shell: bash
+        run: |
+          set -e
+
+          mkdir -p your_project/avatars
+          mkdir -p your_project/Bots
+          mkdir -p your_project/photos
+          mkdir -p your_project/workspaces/default/chats
+          mkdir -p your_project/workspaces/default/shared_vm
+          mkdir -p your_project/workspaces/default/vms/VM1
+          mkdir -p your_project/workspaces/default/vms/VM2
+          mkdir -p your_project/workspaces/default/vms/VM3
+          mkdir -p your_project/workspaces/default/vms/VM4
+
+          # Placeholder files so Git and the artifact include empty folders.
+          touch your_project/file.py
+          touch your_project/avatars/map.txt
+          touch your_project/avatars/1.png
+          touch your_project/avatars/2.png
+          touch your_project/photos/.gitkeep
+          touch your_project/workspaces/default/chats/.gitkeep
+          touch your_project/workspaces/default/shared_vm/shared_log.txt
+          touch your_project/workspaces/default/vms/VM1/.gitkeep
+          touch your_project/workspaces/default/vms/VM2/.gitkeep
+          touch your_project/workspaces/default/vms/VM3/.gitkeep
+          touch your_project/workspaces/default/vms/VM4/.gitkeep
+
+          # Create the bot configuration files.
+          cat > your_project/Bots/bear_1.json <<'JSON'
+          {
+            "id": "🐻1",
+            "slug": "bear_1",
+            "name": "Agent Bear 1",
+            "role": "Management lead. Break down goals and delegate tasks.",
+            "vm": "VM1",
+            "is_lead": true
+          }
+          JSON
+
+          cat > your_project/Bots/bear_2.json <<'JSON'
+          {
+            "id": "🐻2",
+            "slug": "bear_2",
+            "name": "Agent Bear 2",
+            "role": "Management lead. Coordinate execution and synthesize final outputs.",
+            "vm": "VM1",
+            "is_lead": true
+          }
+          JSON
+
+          cat > your_project/Bots/dog_1.json <<'JSON'
+          {
+            "id": "🐶1",
+            "slug": "dog_1",
+            "name": "Agent Dog 1",
+            "role": "Research specialist. Gather facts, background, and key details.",
+            "vm": "VM1",
+            "is_lead": false
+          }
+          JSON
+
+          cat > your_project/Bots/dog_2.json <<'JSON'
+          {
+            "id": "🐶2",
+            "slug": "dog_2",
+            "name": "Agent Dog 2",
+            "role": "Research specialist. Cross-check angles and find supporting details.",
+            "vm": "VM2",
+            "is_lead": false
+          }
+          JSON
+
+          cat > your_project/Bots/goose_1.json <<'JSON'
+          {
+            "id": "🪿1",
+            "slug": "goose_1",
+            "name": "Agent Goose 1",
+            "role": "Design specialist. Propose layout, structure, and visual concepts.",
+            "vm": "VM2",
+            "is_lead": false
+          }
+          JSON
+
+          cat > your_project/Bots/goose_2.json <<'JSON'
+          {
+            "id": "🪿2",
+            "slug": "goose_2",
+            "name": "Agent Goose 2",
+            "role": "Design specialist. Refine UX, copy hierarchy, and aesthetics.",
+            "vm": "VM2",
+            "is_lead": false
+          }
+          JSON
+
+          cat > your_project/Bots/chick_1.json <<'JSON'
+          {
+            "id": "🐤1",
+            "slug": "chick_1",
+            "name": "Agent Chick 1",
+            "role": "Finances specialist. Estimate costs, budgets, and trade-offs.",
+            "vm": "VM3",
+            "is_lead": false
+          }
+          JSON
+
+          cat > your_project/Bots/chick_2.json <<'JSON'
+          {
+            "id": "🐤2",
+            "slug": "chick_2",
